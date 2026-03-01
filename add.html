@@ -1,0 +1,260 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Quiz System</title>
+</head>
+<body>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-image:url("qwe.png");
+    }
+    .container {
+      background-color: aliceblue;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      box-sizing: border-box;
+    }
+    .add-button, .submit-button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+    .add-button {
+      background-color: #007bff;
+    }
+    .submit-button {
+      background-color: #28a745;
+    }
+  </style>
+
+</body>
+<body>
+  <div class="container">
+    <h2>Add New Question or Reading Material</h2>
+    
+    <!-- Select Category Dropdown -->
+    <label for="category">Select Category:</label>
+    <select id="category">
+        <option value="DSA">DSA</option>
+        <option value="OOPs">OOPs</option>
+        <option value="C">C</option>
+        <option value="C++">C++</option>
+        <option value="python">Python</option>
+
+    </select>
+    
+    <br><br>
+
+    <!-- Add Question Form -->
+    <div>
+        <h3>Add Question</h3>
+        <label for="questionText">Question:</label>
+        <textarea id="questionText" rows="4" cols="50"></textarea>
+        <br>
+        
+        <button onclick="addQuestion()">Add Question</button>
+    </div>
+    <h4>Options:</h4>
+        <label for="optionA">A)</label>
+        <input type="text" id="optionA">
+        <br>
+        <label for="optionB">B)</label>
+        <input type="text" id="optionB">
+        <br>
+        <label for="optionC">C)</label>
+        <input type="text" id="optionC">
+        <br>
+        <label for="optionD">D)</label>
+        <input type="text" id="optionD">
+        <br><br>
+        
+        <label for="correctAnswer">Correct Answer:</label>
+        <select id="correctAnswer">
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+        </select>
+        
+        <br>
+    <br>
+
+    <!-- Add Reading Material Form -->
+    <div>
+        <h3>Add Reading Material</h3>
+        <label for="readingText">Content:</label>
+        <textarea id="readingText" rows="4" cols="50"></textarea>
+        <br>
+        <button onclick="addReadingMaterial()">Add Reading Material</button>
+    </div>
+    
+    <br><br>
+
+    <!-- Display Questions and Reading Materials -->
+    <h3>Added Questions and Reading Materials</h3>
+    <ul id="contentList"></ul>
+  </div>
+  <script>
+    function showMessage(contentType, category, action) {
+        // Display a message confirming data is added to or deleted from the selected category
+        alert('${contentType} has been ${action} the "${category}" category.');
+    }
+
+    function addQuestion() {
+        const category = document.getElementById("category").value;
+        const questionText = document.getElementById("questionText").value;
+        if (questionText.trim() === "") {
+            alert("Please enter a question.");
+            return;
+        }
+        // Add question to the list
+        addContentToList("Question", questionText, category);
+        document.getElementById("questionText").value = "";
+
+        // Show success message
+        showMessage("Question", category, "added to");
+    }
+
+    function addReadingMaterial() {
+        const category = document.getElementById("category").value;
+        const readingText = document.getElementById("readingText").value;
+        if (readingText.trim() === "") {
+            alert("Please enter reading material.");
+            return;
+        }
+        // Add reading material to the list
+        addContentToList("Reading Material", readingText, category);
+        document.getElementById("readingText").value = "";
+
+        // Show success message
+        showMessage("Reading Material", category, "added to");
+    }
+
+    function addContentToList(contentType, contentText, category) {
+        const contentList = document.getElementById("contentList");
+        const listItem = document.createElement("li");
+        listItem.innerHTML = `<strong>Category:</strong> ${category} | <strong>${contentType}:</strong> ${contentText} `;
+
+        // Create Delete button
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.onclick = function () {
+            deleteContent(listItem, contentType, category);
+        };
+        listItem.appendChild(deleteButton);
+
+        // Add the item to the list
+        contentList.appendChild(listItem);
+    }
+
+    function deleteContent(listItem, contentType, category) {
+        // Remove the selected item from the list
+        listItem.remove();
+
+        // Show deletion message
+        showMessage(contentType, category, "deleted from");
+    }
+</script>
+</body>
+</html><script>
+  function showMessage(contentType, category, action) {
+      // Display a message confirming data is added to or deleted from the selected category
+      alert('${contentType} has been ${action} the "${category}" category.');
+  }
+
+  function addQuestion() {
+      const category = document.getElementById("category").value;
+      const questionText = document.getElementById("questionText").value;
+      const optionA = document.getElementById("optionA").value;
+      const optionB = document.getElementById("optionB").value;
+      const optionC = document.getElementById("optionC").value;
+      const optionD = document.getElementById("optionD").value;
+      const correctAnswer = document.getElementById("correctAnswer").value;
+
+      if (questionText.trim() === "" || optionA.trim() === "" || optionB.trim() === "" || optionC.trim() === "" || optionD.trim() === "") {
+          alert("Please fill in all fields for the question and options.");
+          return;
+      }
+
+      // Add question to the list
+      addContentToList("Question", questionText, category, optionA, optionB, optionC, optionD, correctAnswer);
+      document.getElementById("questionText").value = "";
+      document.getElementById("optionA").value = "";
+      document.getElementById("optionB").value = "";
+      document.getElementById("optionC").value = "";
+      document.getElementById("optionD").value = "";
+
+      // Show success message
+      showMessage("Question", category, "added to");
+  }
+
+  function addReadingMaterial() {
+      const category = document.getElementById("category").value;
+      const readingText = document.getElementById("readingText").value;
+      if (readingText.trim() === "") {
+          alert("Please enter reading material.");
+          return;
+      }
+      // Add reading material to the list
+      addContentToList("Reading Material", readingText, category);
+      document.getElementById("readingText").value = "";
+
+      // Show success message
+      showMessage("Reading Material", category, "added to");
+  }
+
+  function addContentToList(contentType, contentText, category, optionA, optionB, optionC, optionD, correctAnswer) {
+      const contentList = document.getElementById("contentList");
+      const listItem = document.createElement("li");
+
+      if (contentType === "Question") {
+          listItem.innerHTML = `<strong>Category:</strong> ${category} | <strong>${contentType}:</strong> ${contentText} 
+              <br> <strong>Options:</strong><br> 
+              A) ${optionA} <br> 
+              B) ${optionB} <br> 
+              C) ${optionC} <br> 
+              D) ${optionD} <br> 
+              <strong>Correct Answer:</strong> ${correctAnswer}`;
+      } else {
+          listItem.innerHTML = `<strong>Category:</strong> ${category} | <strong>${contentType}:</strong> ${contentText}`;
+      }
+
+      // Create Delete button
+      const deleteButton = document.createElement("button");
+      deleteButton.textContent = "Delete";
+      deleteButton.onclick = function () {
+          deleteContent(listItem, contentType, category);
+      };
+      listItem.appendChild(deleteButton);
+
+      // Add the item to the list
+      contentList.appendChild(listItem);
+  }
+
+  function deleteContent(listItem, contentType, category) {
+      // Remove the selected item from the list
+      listItem.remove();
+
+      // Show deletion message
+      showMessage(contentType, category, "deleted from");
+  }
+</script>
+</body>
+</html>

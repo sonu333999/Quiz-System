@@ -1,0 +1,74 @@
+body {
+  background-color: rgb(209, 203, 245); 
+  background-image: url('qwe.png'); 
+  background-size: cover; 
+  background-position: center; 
+  background-repeat:no-repeat; 
+  height: 10zvh; 
+  margin: 0; 
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  border: 2px solid black;
+  padding: 20px;
+  margin: 20px ;
+  width: 400;
+  height: 350;
+  background-color: rgb(253, 215, 215);
+  background-size: cover; 
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: black;
+  text-align:left;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: black;
+}
+
+  input[type="text"], input[type="password"] {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    border: 1px solid black;
+    border-radius: 60px;
+  box-sizing: border-box;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: black;
+  color: rgb(234, 233, 236);
+  border: none;
+  border-radius: 4px;
+  font-size: medium;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:hover {
+  background-color: #444;
+}
+a {
+  color: rgb(240, 240, 245);
+  text-size-adjust: h2;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}

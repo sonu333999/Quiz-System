@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            background-image: url('yui.png');
+        }
+        input[type="email"], input[type="text"] {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    border-radius: 0px;
+        }
+        .quiz-container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        button {
+            justify-items: center;
+            width: 15cm;
+            justify-content: center;
+            padding: 10px;
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #4414f3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1> Quiz System Feedback Form</h1>
+    <div class="Feedback">
+        <from action="/submit_feedback" method="post">
+        <li><Label for="Email">Email:</Label></li>
+        <input type="email" id="email" name="email" required>
+
+        <li><Label for="UserName">Username:</Label></li>
+        <input type="text" id="username" name="name" required>
+
+        
+        <p>1. Select your category?</p>
+        <ul>
+            <li><input type="radio" name="q9" value="A"> Teacher</li>
+            <li><input type="radio" name="q9" value="B"> Student</li>
+            <li><input type="radio" name="q9" value="D"> Other</li>
+        </ul>
+    </div>
+    <div class="question">
+        <p>2. How would you rate the overall organization of the quiz?</p>
+        <ul> 
+            <li><input type="radio" name="q2" value="B">  Poor</li>
+            <li><input type="radio" name="q2" value="C">  Good</li>
+            <li><input type="radio" name="q2" value="B"> Very Good</li>
+            <li><input type="radio" name="q2" value="C">  Excellnt</li>
+
+        </ul>
+        
+        <p> 3. How was the registration process?</p>
+        <ul>
+            <li><input type="radio" name="q2" value="B">  Poor</li>
+            <li><input type="radio" name="q2" value="C">  Good</li>
+            <li><input type="radio" name="q2" value="B"> Very Good</li>
+            <li><input type="radio" name="q2" value="C">  Excellnt</li>
+        </ul>
+
+        <p>4. Were the rules and guidlines clearly communicated?</p>
+        <ul>
+            <li><input type="radio" name="q7" value="A"> Yes</li>
+            <li><input type="radio" name="q7" value="B">  Somewhat</li>
+            <li><input type="radio" name="q7" value="C">  No</li>
+
+        </ul>
+        <p>5. Do you like a technial language quiz system?</p>
+        <ul>
+            <li><input type="radio" name="q5" value="A"> Yes</li>
+            <li><input type="radio" name="q5" value="B">  Maybe</li>
+            <li><input type="radio" name="q5" value="C">  No</li>
+        </ul>
+    <p>6. Which of the following  programming language you know ?</p>
+    <ul>
+        <li><input type="radio" name="q1" value="A">  Python</li>
+        <li><input type="radio" name="q1" value="B">  JavaScript</li>
+        <li><input type="radio" name="q1" value="C">  HTML </li>
+        <li><input type="radio" name="q1" value="D">  other</li>
+    </ul>
+<p>7. What areas do you think need improvement?</p>
+<textarea id="longtext" name="longtext" rows="10" cols="50" placeholder=" "></textarea>
+
+<p>8. Any additional comments or suggestions?</p>
+<textarea id="longtext" name="longtext" rows="10" cols="50" placeholder=" "></textarea>
+
+<p>9. Would you Participate in this quiz again?</p>
+<ul>
+    <li><input type="radio" name="q4" value="A">  Yes</li>
+    <li><input type="radio" name="q4" value="B">  Maybe</li>
+    <li><input type="radio" name="q4" value="C">  No</li>
+</ul>
+
+<p>10. Would you recommend this quiz to others?</p>
+<ul>
+    <li><input type="radio" name="q3" value="A">  Yes</li>
+    <li><input type="radio" name="q3" value="B">  Maybe</li>
+    <li><input type="radio" name="q3" value="C">  No</li>
+</ul>
+    <button onclick="submitQuiz()">Submit </button>
+    </from>
+</div>
+</div>
+
+<script>
+    function submitQuiz() {
+        alert("Thank you for your feedback!");
+        return true;
+        // Redirect to the Google Form URL
+        window.location.href = url('sonukhajotiya01@gmail.com');
+    }
+</script>
+
+</body>
+</html>
